@@ -237,13 +237,13 @@ function bindSpotlight(el) {
   });
 }
 
-document.querySelectorAll(".pillar-card, .review-card, .team-card, .preview-card").forEach((el) => {
+document.querySelectorAll(".pillar-card, .review-card, .team-card, .preview-card, .founder-frame").forEach((el) => {
   el.classList.add("glow-spot");
   bindSpotlight(el);
 });
 
 // ---------- ПЛАВНОЕ ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ ----------
-const revealTargets = document.querySelectorAll(".pillar-card, .work-tile, .review-card, .team-card, .preview-card, .std-item");
+const revealTargets = document.querySelectorAll(".pillar-card, .work-tile, .review-card, .team-card, .preview-card, .std-item, .founder-frame, .award-pill");
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

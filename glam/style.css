@@ -806,9 +806,64 @@ button { font-family: inherit; cursor: pointer; }
 }
 .price-jump { color: var(--neon-soft); font-weight: 600; }
 
-/* ---------- STUDIO / TEAM ---------- */
+/* ---------- STUDIO / FOUNDER / TEAM ---------- */
 .studio-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
-.standards { margin-top: 32px; display: grid; gap: 20px; }
+.studio-grid-founder { grid-template-columns: minmax(280px, 420px) 1fr; gap: 48px; margin-bottom: 36px; }
+
+.founder-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 46, 147, 0.52);
+  box-shadow: 0 0 34px rgba(255, 46, 147, 0.24), 0 24px 56px rgba(0, 0, 0, 0.5);
+  background: #160c12;
+  aspect-ratio: 3 / 4;
+}
+.founder-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform .6s cubic-bezier(.22,.61,.36,1);
+}
+.founder-frame:hover img { transform: scale(1.03); }
+.founder-badge {
+  position: absolute !important;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 3 !important;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(20, 9, 15, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 199, 147, 0.42);
+  display: grid;
+  gap: 2px;
+}
+.fb-award { font-size: 13.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.02em; }
+.fb-sub { font-size: 11.5px; color: rgba(251, 246, 248, 0.82); }
+
+.awards-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+.award-pill {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 46, 147, 0.08);
+  border: 1px solid rgba(232, 199, 147, 0.28);
+  display: grid;
+  gap: 3px;
+}
+.award-pill strong { font-size: 13px; color: #fff; }
+.award-pill span { font-size: 11.5px; color: var(--gold); }
+
+.standards { margin-top: 28px; display: grid; gap: 18px; }
 .std-item { display: grid; grid-template-columns: 14px 1fr; gap: 14px; align-items: start; }
 .std-dot {
   width: 8px;
@@ -828,18 +883,30 @@ button { font-family: inherit; cursor: pointer; }
   border: 1px solid rgba(255, 46, 147, 0.25);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
 }
-.team-card h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 24px; font-weight: 400; }
-.team-sub { margin: 0 0 22px; font-size: 13.5px; color: var(--muted); }
-.team-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 14px; }
+.team-card-wide { padding: 28px 30px; }
+.team-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.team-card h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 24px; font-weight: 400; }
+.team-sub { margin: 0; font-size: 13.5px; color: var(--muted); }
+.team-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.team-list-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .team-list li {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--line);
+  transition: border-color .2s ease;
 }
+.team-list li:hover { border-color: rgba(255, 46, 147, 0.45); }
 .avatar-photo {
   width: 52px;
   height: 52px;
@@ -848,10 +915,27 @@ button { font-family: inherit; cursor: pointer; }
   border: 2px solid rgba(255, 46, 147, 0.5);
   flex-shrink: 0;
 }
+.avatar-monogram-glam {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--neon), var(--neon-deep));
+  border: 2px solid rgba(232, 199, 147, 0.55);
+  box-shadow: 0 0 18px rgba(255, 46, 147, 0.35);
+  flex-shrink: 0;
+}
 .team-list strong { display: block; font-size: 14.5px; }
 .team-list span { font-size: 12.5px; color: var(--gold); }
 
 /* ---------- REVIEWS ---------- */
+.reviews-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 .reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .review-card {
   display: flex;
@@ -863,9 +947,27 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--surface);
   border: 1px solid var(--line);
 }
-.rev-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.rev-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.rev-top > div { display: flex; flex-direction: column; gap: 4px; }
 .rev-top strong { font-size: 15px; color: #fff; }
-.rev-stars { color: var(--gold); font-size: 13px; letter-spacing: 0.1em; }
+.rev-source {
+  display: inline-block;
+  width: fit-content;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--peach);
+}
+.rev-yandex {
+  background: rgba(232, 199, 147, 0.16);
+  color: var(--gold);
+  border: 1px solid rgba(232, 199, 147, 0.35);
+}
+.rev-stars { color: var(--gold); font-size: 13px; letter-spacing: 0.1em; white-space: nowrap; }
 .review-card p { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(251, 246, 248, 0.88); flex: 1; }
 .rev-meta { font-size: 12px; color: var(--dim); padding-top: 10px; border-top: 1px solid var(--line); }
 
@@ -1144,9 +1246,10 @@ button { font-family: inherit; cursor: pointer; }
   .nav { display: none; }
   .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .reviews-grid { grid-template-columns: 1fr; }
+  .reviews-grid, .team-list-grid, .awards-row { grid-template-columns: 1fr; }
   .price-board { grid-template-columns: 1fr; }
-  .studio-grid, .booking-shell, .contacts-card { grid-template-columns: 1fr; }
+  .studio-grid, .studio-grid-founder, .booking-shell, .contacts-card { grid-template-columns: 1fr; }
+  .founder-frame { max-width: 420px; width: 100%; }
   .tan-panel { grid-template-columns: 1fr; }
   .tan-panel img { max-height: 360px; }
 }
