@@ -12,7 +12,7 @@
   <meta property="og:image" content="assets/emblem-card.jpg" />
   <link rel="icon" type="image/png" href="assets/emblem.png" />
   <link rel="stylesheet" href="../fonts.css" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
@@ -47,16 +47,13 @@
     <!-- 1. HERO -->
     <section class="hero" id="hero">
       <div class="hero-media" aria-hidden="true">
-        <picture class="hero-picture">
-          <source media="(max-width: 680px)" srcset="assets/hero-french-leopard-mob.jpg?v=2" />
-          <img src="assets/hero-french-leopard.jpg?v=2" alt="" class="hero-bg-img" />
-        </picture>
+        <div class="hero-leopard-wash"></div>
         <div class="hero-neon-orb"></div>
         <div class="hero-gold-orb"></div>
         <div class="hero-scrim"></div>
       </div>
 
-      <div class="container hero-inner">
+      <div class="container hero-inner hero-split">
         <div class="hero-copy">
           <p class="eyebrow">
             <span class="dot"></span>
@@ -104,6 +101,13 @@
             </div>
           </div>
         </div>
+
+        <figure class="hero-visual-card glow-spot">
+          <picture class="hero-picture">
+            <source media="(max-width: 680px)" srcset="assets/hero-french-leopard-mob.jpg?v=3" />
+            <img src="assets/hero-french-leopard.jpg?v=3" alt="Маникюр с френчем на леопардовом фоне — студия МАРАФЕТ" class="hero-showcase-img" />
+          </picture>
+        </figure>
       </div>
     </section>
 
@@ -614,6 +618,6 @@
     </figure>
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

@@ -244,7 +244,7 @@ function bindSpotlight(el) {
   });
 }
 
-document.querySelectorAll(".pillar-card, .review-card, .team-card, .preview-card, .founder-frame").forEach((el) => {
+document.querySelectorAll(".pillar-card, .review-card, .team-card, .preview-card, .founder-frame, .hero-visual-card").forEach((el) => {
   el.classList.add("glow-spot");
   bindSpotlight(el);
 });
