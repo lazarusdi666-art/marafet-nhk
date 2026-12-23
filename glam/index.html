@@ -12,7 +12,7 @@
   <meta property="og:image" content="assets/emblem-card.jpg" />
   <link rel="icon" type="image/png" href="assets/emblem.png" />
   <link rel="stylesheet" href="../fonts.css" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
 
@@ -45,9 +45,12 @@
 
   <main id="top">
     <!-- 1. HERO -->
-    <section class="hero">
+    <section class="hero" id="hero">
       <div class="hero-media" aria-hidden="true">
-        <img src="assets/hero-glam.jpg" alt="" class="hero-bg-img" />
+        <picture class="hero-picture">
+          <source media="(max-width: 680px)" srcset="assets/hero-french-leopard-mob.jpg?v=2" />
+          <img src="assets/hero-french-leopard.jpg?v=2" alt="" class="hero-bg-img" />
+        </picture>
         <div class="hero-neon-orb"></div>
         <div class="hero-gold-orb"></div>
         <div class="hero-scrim"></div>
@@ -344,9 +347,9 @@
               </div>
             </li>
             <li>
-              <div class="avatar-monogram-glam" aria-hidden="true">АН</div>
+              <div class="avatar-monogram-glam" aria-hidden="true">А</div>
               <div>
-                <strong>Алиса Новикова</strong>
+                <strong>Алиса</strong>
                 <span>Мастер по бровям &bull; по записи</span>
               </div>
             </li>
@@ -583,7 +586,7 @@
       <div>
         <span>© 2026 Студия красоты «МАРАФЕТ» &bull; Находка</span>
         <div class="footer-legal-meta">
-          Плательщик НПД (самозанятая): [ФИО, ИНН] &bull; Информация на сайте не является публичной офертой (ст. 437 ГК РФ)
+          Плательщик НПД (самозанятая): Власова Алана Андреевна &bull; ИНН 250818896835 &bull; Информация на сайте не является публичной офертой (ст. 437 ГК РФ)
         </div>
       </div>
       <div class="footer-links">
@@ -611,6 +614,6 @@
     </figure>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

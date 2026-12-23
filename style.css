@@ -1005,12 +1005,12 @@ button { font-family: inherit; cursor: pointer; }
 .legal-block p, .legal-block li { font-size: 14px; line-height: 1.65; color: rgba(246, 244, 242, 0.84); }
 .legal-block ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
 .legal-block a { color: var(--peach); }
-.legal-placeholder {
+.legal-operator {
   margin-top: 10px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   background: rgba(240, 205, 187, 0.08);
-  border: 1px dashed rgba(240, 205, 187, 0.35);
+  border: 1px solid rgba(240, 205, 187, 0.32);
   color: var(--peach);
   font-size: 13px;
 }

@@ -55,11 +55,18 @@ function showToast(text) {
 }
 
 const topbar = document.getElementById("topbar");
+const mobileBar = document.querySelector(".mobile-bar");
+const heroEl = document.getElementById("hero");
 function syncHeader() {
-  if (!topbar) return;
-  topbar.classList.toggle("scrolled", window.scrollY > 36);
+  const y = window.scrollY;
+  if (topbar) topbar.classList.toggle("scrolled", y > 36);
+  if (mobileBar) {
+    const threshold = heroEl ? Math.max(260, heroEl.offsetHeight * 0.55) : 360;
+    mobileBar.classList.toggle("is-shown", y > threshold);
+  }
 }
 window.addEventListener("scroll", syncHeader, { passive: true });
+window.addEventListener("resize", syncHeader, { passive: true });
 syncHeader();
 
 const selectedLabelEl = document.getElementById("selectedServiceLabel");
