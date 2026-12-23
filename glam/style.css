@@ -103,7 +103,9 @@ button { font-family: inherit; cursor: pointer; }
   height: 36px;
   width: auto;
   mix-blend-mode: lighten;
-  filter: drop-shadow(0 0 10px rgba(255, 46, 147, 0.42));
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 58%, transparent 100%);
+  filter: contrast(1.08) brightness(0.95) drop-shadow(0 0 10px rgba(255, 46, 147, 0.42));
 }
 
 .brand-text {
@@ -330,7 +332,9 @@ button { font-family: inherit; cursor: pointer; }
   width: 104px;
   height: auto;
   mix-blend-mode: lighten;
-  filter: drop-shadow(0 0 22px rgba(255, 46, 147, 0.48));
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 56%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 56%, transparent 100%);
+  filter: contrast(1.08) brightness(0.94) drop-shadow(0 0 22px rgba(255, 46, 147, 0.48));
   flex-shrink: 0;
 }
 
@@ -869,7 +873,9 @@ button { font-family: inherit; cursor: pointer; }
   width: 150px;
   height: auto;
   mix-blend-mode: lighten;
-  filter: drop-shadow(0 0 24px rgba(255, 46, 147, 0.5));
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 56%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 56%, transparent 100%);
+  filter: contrast(1.1) brightness(0.94) drop-shadow(0 0 24px rgba(255, 46, 147, 0.5));
 }
 .footer-wordmark {
   font-family: var(--font-display);
