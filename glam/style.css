@@ -1123,13 +1123,6 @@ button { font-family: inherit; cursor: pointer; }
   letter-spacing: 0.28em;
   color: var(--peach);
 }
-.style-switch-link {
-  margin-top: 12px;
-  font-size: 12px;
-  color: var(--gold);
-  border-bottom: 1px dashed rgba(232, 199, 147, 0.45);
-  padding-bottom: 2px;
-}
 
 /* ---------- FOOTER ---------- */
 .footer { padding: 28px 0 40px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--dim); }
