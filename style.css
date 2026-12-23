@@ -797,8 +797,28 @@ button { font-family: inherit; cursor: pointer; }
   align-items: start;
 }
 
+.appt-banner {
+  margin: 22px 0 14px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: rgba(200, 29, 30, 0.12);
+  border: 1px solid rgba(220, 43, 44, 0.36);
+  display: grid;
+  gap: 4px;
+}
+.appt-banner strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffb4b5;
+}
+.appt-banner span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(246, 244, 242, 0.86);
+}
+
 .booking-selected {
-  margin: 26px 0 20px;
+  margin: 14px 0 20px;
   padding: 14px 18px;
   border-radius: var(--radius-md);
   background: var(--surface);
