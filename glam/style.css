@@ -351,7 +351,7 @@ button { font-family: inherit; cursor: pointer; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center center;
   display: block;
 }
 
@@ -360,7 +360,7 @@ button { font-family: inherit; cursor: pointer; }
   margin: 0;
   border-radius: 26px;
   overflow: hidden;
-  aspect-ratio: 864 / 900;
+  aspect-ratio: 1 / 1;
   background: #160c12;
   border: 1px solid rgba(255, 78, 168, 0.44);
   box-shadow:
@@ -1277,7 +1277,7 @@ button { font-family: inherit; cursor: pointer; }
   .nav { display: none; }
   .hero { min-height: auto; padding: 88px 0 42px; }
   .hero-split { grid-template-columns: 1fr; gap: 24px; }
-  .hero-visual-card { order: -1; max-width: 460px; width: 100%; aspect-ratio: 864 / 700; margin: 0 auto; }
+  .hero-visual-card { order: -1; max-width: 440px; width: 100%; aspect-ratio: 1 / 1; margin: 0 auto; }
   .hero-copy { max-width: none; }
   .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1304,8 +1304,9 @@ button { font-family: inherit; cursor: pointer; }
   }
   .hero-split { gap: 18px; }
   .hero-visual-card {
+    max-width: 390px;
     border-radius: 20px;
-    aspect-ratio: 864 / 640;
+    aspect-ratio: 1 / 1;
     box-shadow: 0 0 28px rgba(255, 46, 147, 0.24), 0 14px 34px rgba(0, 0, 0, 0.48);
   }
   .hero-media .hero-neon-orb { opacity: 0.28; width: 320px; height: 320px; right: -80px; top: 4%; }
