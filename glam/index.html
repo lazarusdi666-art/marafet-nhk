@@ -10,7 +10,7 @@
   <meta property="og:title" content="МАРАФЕТ — Ногти • Взгляд • Загар (Glam Edition)" />
   <meta property="og:description" content="Находка, ул. Красноармейская, 31/1 • Рейтинг 5.0 (75 оценок) • По предварительной записи" />
   <meta property="og:image" content="assets/emblem-card.jpg" />
-  <link rel="icon" type="image/jpeg" href="assets/emblem-crop.jpg" />
+  <link rel="icon" type="image/png" href="assets/emblem.png" />
   <link rel="stylesheet" href="../fonts.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -20,7 +20,7 @@
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand" aria-label="МАРАФЕТ — на главную">
-        <img src="assets/emblem-crop.jpg" alt="" class="brand-heart" />
+        <img src="assets/emblem.png" alt="" class="brand-heart" />
         <span class="brand-text">
           <span class="brand-name">МАРАФЕТ</span>
           <span class="brand-sub">ногти &bull; взгляд &bull; загар</span>
@@ -49,6 +49,7 @@
       <div class="hero-media" aria-hidden="true">
         <img src="assets/hero-glam.jpg" alt="" class="hero-bg-img" />
         <div class="hero-neon-orb"></div>
+        <div class="hero-gold-orb"></div>
         <div class="hero-scrim"></div>
       </div>
 
@@ -60,7 +61,7 @@
           </p>
 
           <div class="hero-lockup">
-            <img src="assets/emblem-crop.jpg" alt="Новый лого-знак МАРАФЕТ" class="hero-emblem" />
+            <img src="assets/emblem.png" alt="Новый лого-знак МАРАФЕТ" class="hero-emblem" />
             <h1 class="hero-title">
               <span class="wordmark">МАРАФЕТ</span>
               <span class="hero-subline">Ногти &bull; Взгляд &bull; Загар</span>
@@ -487,7 +488,7 @@
           </div>
 
           <div class="contacts-logo-panel">
-            <img src="assets/emblem-crop.jpg" alt="Обновлённый знак МАРАФЕТ" class="footer-heart" />
+            <img src="assets/emblem.png" alt="Обновлённый знак МАРАФЕТ" class="footer-heart" />
             <div class="footer-wordmark">МАРАФЕТ</div>
             <div class="footer-tagline">НОГТИ &bull; ВЗГЛЯД &bull; ЗАГАР</div>
             <a href="../" class="style-switch-link">&larr; Сравнить со строгим графитом</a>
@@ -522,6 +523,15 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ЛАЙТБОКС ДЛЯ ФОТО РАБОТ -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр работы">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+    <figure class="lightbox-figure">
+      <img src="assets/emblem.png" alt="" id="lightboxImg" />
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
 
   <script src="app.js"></script>
 </body>

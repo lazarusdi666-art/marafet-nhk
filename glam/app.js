@@ -85,6 +85,12 @@ function selectService(label, scroll = false) {
   state.selectedService = label;
   syncBooking();
   showToast(`Выбрано: ${label}`);
+  const selBox = document.getElementById("selectedBox");
+  if (selBox) {
+    selBox.classList.remove("flash");
+    void selBox.offsetWidth;
+    selBox.classList.add("flash");
+  }
   if (scroll) {
     document.getElementById("booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -131,7 +137,8 @@ function renderPrice(tabKey) {
   const items = SERVICE_DATA[tabKey] || [];
   items.forEach((item) => {
     const row = document.createElement("div");
-    row.className = "price-item";
+    row.className = "price-item glow-spot";
+    bindSpotlight(row);
 
     const info = document.createElement("div");
     info.className = "price-info";
@@ -219,6 +226,68 @@ document.getElementById("copyAddrBtn")?.addEventListener("click", async () => {
   } catch {
     showToast(STUDIO.address);
   }
+});
+
+// ---------- НЕОНОВЫЙ СПОТЛАЙТ ПО КУРСОРУ ----------
+function bindSpotlight(el) {
+  el.addEventListener("pointermove", (e) => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+    el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+  });
+}
+
+document.querySelectorAll(".pillar-card, .review-card, .team-card, .preview-card").forEach((el) => {
+  el.classList.add("glow-spot");
+  bindSpotlight(el);
+});
+
+// ---------- ПЛАВНОЕ ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ ----------
+const revealTargets = document.querySelectorAll(".pillar-card, .work-tile, .review-card, .team-card, .preview-card, .std-item");
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach((el, idx) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+    io.observe(el);
+  });
+}
+
+// ---------- ЛАЙТБОКС ГАЛЕРЕИ ----------
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCap = document.getElementById("lightboxCap");
+const lightboxClose = document.getElementById("lightboxClose");
+
+function closeLightbox() {
+  lightbox?.classList.add("hidden");
+}
+
+document.querySelectorAll(".work-tile:not(.work-tile-cta)").forEach((tile) => {
+  tile.addEventListener("click", () => {
+    const img = tile.querySelector("img");
+    const cap = tile.querySelector("figcaption");
+    if (!img || !lightbox || !lightboxImg) return;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    if (lightboxCap) lightboxCap.textContent = cap ? cap.textContent : "";
+    lightbox.classList.remove("hidden");
+  });
+});
+
+lightboxClose?.addEventListener("click", closeLightbox);
+lightbox?.addEventListener("click", (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLightbox();
 });
 
 renderPrice("nails");
