@@ -1,0 +1,225 @@
+/* =========================================================================
+   МАРАФЕТ (Находка) — Glam Edition (данные строго из живого Dikidi 568375)
+   ========================================================================= */
+
+const STUDIO = {
+  name: "МАРАФЕТ",
+  phoneRaw: "79242566453",
+  address: "г. Находка, ул. Красноармейская, 31/1, 2 этаж",
+  dikidiUrl: "https://dikidi.net/568375"
+};
+
+const SERVICE_DATA = {
+  nails: [
+    { name: "Маникюр без покрытия", price: "1 100 ₽", sub: "30 мин • Ногтевой сервис" },
+    { name: "Мужской маникюр", price: "1 500 ₽", sub: "30 мин • Ногтевой сервис" },
+    { name: "Японский маникюр", price: "1 800 ₽", sub: "30 мин • Ногтевой сервис" },
+    { name: "Маникюр + покрытие гель-лак", price: "2 500 ₽", sub: "1 ч • Ногтевой сервис", hit: true },
+    { name: "Коррекция нарощенных ногтей", price: "3 000 ₽", sub: "1 ч 30 мин • Ногтевой сервис" },
+    { name: "Наращивание ногтей", price: "3 500 ₽", sub: "1 ч 30 мин • Ногтевой сервис" },
+    { name: "Френч", price: "300 ₽", sub: "15 мин • Дополнение к покрытию" }
+  ],
+  pedicure: [
+    { name: "Обработка пальцев ног без покрытия", price: "1 500 ₽", sub: "30 мин • Ногтевой сервис" },
+    { name: "Педикюр (полный) без покрытия гель-лак", price: "2 500 ₽", sub: "30 мин • Ногтевой сервис" },
+    { name: "Обработка пальцев ног + покрытие гель-лак", price: "2 500 ₽", sub: "30 мин • Ногтевой сервис" },
+    { name: "Мужской педикюр", price: "3 000 ₽", sub: "30 мин • Ногтевой сервис" },
+    { name: "Педикюр (полный) + покрытие гель-лак", price: "3 300 ₽", sub: "1 ч • Ногтевой сервис", hit: true }
+  ],
+  brows: [
+    { name: "Коррекция ресниц", price: "2 100 ₽", sub: "1 ч 30 мин • Наращивание ресниц" },
+    { name: "Классика", price: "2 300 ₽", sub: "2 ч • Наращивание ресниц" },
+    { name: "Ламинирование ресниц", price: "2 300 ₽", sub: "1 ч • Категория «Бровист»" },
+    { name: "2D", price: "2 500 ₽", sub: "2 ч • Наращивание ресниц", hit: true },
+    { name: "3D", price: "2 700 ₽", sub: "2 ч • Наращивание ресниц" },
+    { name: "Эффект Анимэ", price: "2 700 ₽", sub: "2 ч • Наращивание ресниц" },
+    { name: "Мокрый эффект", price: "2 800 ₽", sub: "2 ч • Наращивание ресниц", hit: true }
+  ]
+};
+
+const state = {
+  tab: "nails",
+  selectedService: "Маникюр + покрытие гель-лак — 2 500 ₽",
+  timeWindow: "Ближайшее окошко",
+  clientName: ""
+};
+
+const toastEl = document.getElementById("toast");
+let toastTimer;
+function showToast(text) {
+  if (!toastEl) return;
+  toastEl.textContent = text;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+}
+
+const topbar = document.getElementById("topbar");
+function syncHeader() {
+  if (!topbar) return;
+  topbar.classList.toggle("scrolled", window.scrollY > 36);
+}
+window.addEventListener("scroll", syncHeader, { passive: true });
+syncHeader();
+
+const selectedLabelEl = document.getElementById("selectedServiceLabel");
+const previewTextEl = document.getElementById("previewText");
+const nameInput = document.getElementById("clientName");
+
+function buildMessage() {
+  const who = state.clientName.trim() ? `Меня зовут ${state.clientName.trim()}. ` : "";
+  return (
+    `Здравствуйте! ${who}Хочу навести марафет в студии:\n` +
+    `• Услуга: ${state.selectedService}\n` +
+    `• Удобное время: ${state.timeWindow}\n\n` +
+    `Подскажите, пожалуйста, ближайшие свободные окошки.`
+  );
+}
+
+function syncBooking() {
+  if (selectedLabelEl) selectedLabelEl.textContent = state.selectedService;
+  if (previewTextEl) previewTextEl.textContent = buildMessage();
+}
+
+function selectService(label, scroll = false) {
+  state.selectedService = label;
+  syncBooking();
+  showToast(`Выбрано: ${label}`);
+  if (scroll) {
+    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+const priceBoard = document.getElementById("priceBoard");
+const priceNote = document.getElementById("priceNote");
+const tabButtons = document.querySelectorAll(".tab");
+
+function renderPrice(tabKey) {
+  state.tab = tabKey;
+  tabButtons.forEach((btn) => {
+    const active = btn.dataset.tab === tabKey;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+
+  if (priceNote) priceNote.classList.toggle("hidden", tabKey === "tan");
+  if (!priceBoard) return;
+  priceBoard.innerHTML = "";
+
+  if (tabKey === "tan") {
+    const panel = document.createElement("div");
+    panel.className = "tan-panel";
+    panel.innerHTML = `
+      <img src="assets/pillar-tan-glam.jpg" alt="Загар в студии МАРАФЕТ" />
+      <div>
+        <span class="kicker">Направление «Загар»</span>
+        <h3>Ровный тёплый оттенок</h3>
+        <p>Услуга «Загар» сейчас не вынесена в онлайн-прайс Dikidi. Актуальное наличие, стоимость и время сеанса уточняйте по предварительной записи в WhatsApp.</p>
+        <div class="tan-actions">
+          <button type="button" class="btn-wa" id="tanPickBtn">Навести марафет через WhatsApp</button>
+          <a href="${STUDIO.dikidiUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost">Открыть Dikidi</a>
+        </div>
+      </div>
+    `;
+    priceBoard.appendChild(panel);
+    panel.querySelector("#tanPickBtn")?.addEventListener("click", () => {
+      selectService("Загар — уточнить стоимость и окошки", true);
+    });
+    return;
+  }
+
+  const items = SERVICE_DATA[tabKey] || [];
+  items.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "price-item";
+
+    const info = document.createElement("div");
+    info.className = "price-info";
+
+    const nameRow = document.createElement("div");
+    nameRow.className = "price-name";
+    nameRow.textContent = item.name;
+    if (item.hit) {
+      const badge = document.createElement("span");
+      badge.className = "tag-hit";
+      badge.textContent = "Хит";
+      nameRow.appendChild(badge);
+    }
+
+    const sub = document.createElement("div");
+    sub.className = "price-sub";
+    sub.textContent = item.sub;
+
+    info.append(nameRow, sub);
+
+    const right = document.createElement("div");
+    right.className = "price-right";
+
+    const val = document.createElement("span");
+    val.className = "price-val";
+    val.textContent = item.price;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-pick";
+    btn.textContent = "Выбрать";
+    btn.addEventListener("click", () => {
+      selectService(`${item.name} — ${item.price}`, true);
+    });
+
+    right.append(val, btn);
+    row.append(info, right);
+    priceBoard.appendChild(row);
+  });
+}
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener("click", () => renderPrice(btn.dataset.tab));
+});
+
+document.querySelectorAll("[data-jump-tab]").forEach((card) => {
+  card.addEventListener("click", () => {
+    renderPrice(card.dataset.jumpTab);
+    document.getElementById("price")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+nameInput?.addEventListener("input", (e) => {
+  state.clientName = e.target.value;
+  syncBooking();
+});
+
+document.querySelectorAll("#timeChips .chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("#timeChips .chip").forEach((c) => c.classList.remove("active"));
+    chip.classList.add("active");
+    state.timeWindow = chip.dataset.time;
+    syncBooking();
+  });
+});
+
+document.getElementById("sendWaBtn")?.addEventListener("click", () => {
+  const url = `https://wa.me/${STUDIO.phoneRaw}?text=${encodeURIComponent(buildMessage())}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+});
+
+document.getElementById("copyMsgBtn")?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(buildMessage());
+    showToast("Текст заявки скопирован");
+  } catch {
+    showToast("Скопируйте текст из поля выше");
+  }
+});
+
+document.getElementById("copyAddrBtn")?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(STUDIO.address);
+    showToast("Адрес скопирован");
+  } catch {
+    showToast(STUDIO.address);
+  }
+});
+
+renderPrice("nails");
+syncBooking();
