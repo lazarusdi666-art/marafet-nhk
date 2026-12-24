@@ -12,11 +12,13 @@ const STUDIO = {
 const SERVICE_DATA = {
   nails: [
     { name: "Маникюр без покрытия", price: "1 100 ₽", sub: "30 мин • Ногтевой сервис" },
+    { name: "Маникюр + Витаминный уход", price: "1 500 ₽", sub: "Ногтевой сервис" },
     { name: "Мужской маникюр", price: "1 500 ₽", sub: "30 мин • Ногтевой сервис" },
     { name: "Японский маникюр", price: "1 800 ₽", sub: "30 мин • Ногтевой сервис" },
     { name: "Маникюр + покрытие гель-лак", price: "2 500 ₽", sub: "1 ч • Ногтевой сервис", hit: true },
     { name: "Коррекция нарощенных ногтей", price: "3 000 ₽", sub: "1 ч 30 мин • Ногтевой сервис" },
     { name: "Наращивание ногтей", price: "3 500 ₽", sub: "1 ч 30 мин • Ногтевой сервис" },
+    { name: "Парафинотерапия", price: "500 ₽", sub: "Дополнительный уход для рук" },
     { name: "Френч", price: "300 ₽", sub: "15 мин • Дополнение к покрытию" }
   ],
   pedicure: [
@@ -123,20 +125,20 @@ function renderPrice(tabKey) {
     const panel = document.createElement("div");
     panel.className = "tan-panel";
     panel.innerHTML = `
-      <img src="assets/pillar-tan-glam.jpg" alt="Загар в студии МАРАФЕТ" />
+      <img src="assets/pillar-tan-glam.jpg" alt="Загар и солярий в студии МАРАФЕТ" />
       <div>
-        <span class="kicker">Направление «Загар»</span>
+        <span class="kicker">Загар и солярий</span>
         <h3>Ровный тёплый оттенок</h3>
-        <p>Услуга «Загар» сейчас не вынесена в онлайн-прайс Dikidi. Актуальное наличие, стоимость и время сеанса уточняйте по предварительной записи в WhatsApp.</p>
+        <p>Солярий и программы загара доступны по предварительной записи. Актуальную стоимость, минуты и свободные окошки уточняйте в WhatsApp.</p>
         <div class="tan-actions">
-          <button type="button" class="btn-wa" id="tanPickBtn">Навести марафет через WhatsApp</button>
+          <button type="button" class="btn-wa" id="tanPickBtn">Уточнить в WhatsApp</button>
           <a href="${STUDIO.dikidiUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost">Открыть Dikidi</a>
         </div>
       </div>
     `;
     priceBoard.appendChild(panel);
     panel.querySelector("#tanPickBtn")?.addEventListener("click", () => {
-      selectService("Загар — уточнить стоимость и окошки", true);
+      selectService("Солярий / загар — уточнить стоимость и окошки", true);
     });
     return;
   }
@@ -244,7 +246,7 @@ function bindSpotlight(el) {
   });
 }
 
-document.querySelectorAll(".pillar-card, .review-card, .team-card, .preview-card, .founder-frame, .hero-visual-card").forEach((el) => {
+document.querySelectorAll(".pillar-card, .review-card, .team-card, .preview-card, .founder-frame").forEach((el) => {
   el.classList.add("glow-spot");
   bindSpotlight(el);
 });
