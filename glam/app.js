@@ -15,6 +15,7 @@ const SERVICE_DATA = {
     { name: "Маникюр + Витаминный уход", price: "1 500 ₽", sub: "Ногтевой сервис" },
     { name: "Мужской маникюр", price: "1 500 ₽", sub: "30 мин • Ногтевой сервис" },
     { name: "Японский маникюр", price: "1 800 ₽", sub: "30 мин • Ногтевой сервис" },
+    { name: "Бондирование ногтей", price: "2 000 ₽", sub: "40 мин • Ногтевой сервис" },
     { name: "Маникюр + покрытие гель-лак", price: "2 500 ₽", sub: "1 ч • Ногтевой сервис", hit: true },
     { name: "Коррекция нарощенных ногтей", price: "3 000 ₽", sub: "1 ч 30 мин • Ногтевой сервис" },
     { name: "Наращивание ногтей", price: "3 500 ₽", sub: "1 ч 30 мин • Ногтевой сервис" },
@@ -29,9 +30,14 @@ const SERVICE_DATA = {
     { name: "Педикюр (полный) + покрытие гель-лак", price: "3 300 ₽", sub: "1 ч • Ногтевой сервис", hit: true }
   ],
   brows: [
+    { name: "Окрашивание ресниц", price: "400 ₽", sub: "30 мин • Бровист" },
+    { name: "Коррекция бровей", price: "600 ₽", sub: "30 мин • Бровист" },
+    { name: "Окрашивание бровей краской/хной", price: "600 ₽", sub: "30 мин • Бровист" },
+    { name: "Архитектура + окрашивание бровей краской/хной", price: "1 200 ₽", sub: "45 мин • Бровист", hit: true },
+    { name: "Долговременная укладка бровей + окрашивание, коррекция", price: "2 100 ₽", sub: "1 ч • Бровист", hit: true },
     { name: "Коррекция ресниц", price: "2 100 ₽", sub: "1 ч 30 мин • Наращивание ресниц" },
     { name: "Классика", price: "2 300 ₽", sub: "2 ч • Наращивание ресниц" },
-    { name: "Ламинирование ресниц", price: "2 300 ₽", sub: "1 ч • Категория «Бровист»" },
+    { name: "Ламинирование ресниц", price: "2 300 ₽", sub: "1 ч • Бровист" },
     { name: "2D", price: "2 500 ₽", sub: "2 ч • Наращивание ресниц", hit: true },
     { name: "3D", price: "2 700 ₽", sub: "2 ч • Наращивание ресниц" },
     { name: "Эффект Анимэ", price: "2 700 ₽", sub: "2 ч • Наращивание ресниц" },
@@ -129,16 +135,26 @@ function renderPrice(tabKey) {
       <div>
         <span class="kicker">Загар и солярий</span>
         <h3>Ровный тёплый оттенок</h3>
-        <p>Солярий и программы загара доступны по предварительной записи. Актуальную стоимость, минуты и свободные окошки уточняйте в WhatsApp.</p>
+        <p>Коврик, стикини, шапочка и очки входят в стоимость сеанса. Доступно по предварительной записи.</p>
+        <div class="tan-prices">
+          <div class="tan-rate">
+            <strong>40 ₽</strong>
+            <span>1 минута</span>
+          </div>
+          <div class="tan-rate tan-rate-hit">
+            <strong>3 500 ₽</strong>
+            <span>Абонемент 100 минут</span>
+          </div>
+        </div>
         <div class="tan-actions">
-          <button type="button" class="btn-wa" id="tanPickBtn">Уточнить в WhatsApp</button>
+          <button type="button" class="btn-wa" id="tanPickBtn">Записаться в солярий</button>
           <a href="${STUDIO.dikidiUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost">Открыть Dikidi</a>
         </div>
       </div>
     `;
     priceBoard.appendChild(panel);
     panel.querySelector("#tanPickBtn")?.addEventListener("click", () => {
-      selectService("Солярий / загар — уточнить стоимость и окошки", true);
+      selectService("Солярий (40 ₽/мин или абонемент 100 мин — 3 500 ₽)", true);
     });
     return;
   }
