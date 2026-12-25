@@ -4,7 +4,15 @@
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wa.me https://dikidi.net;"
 </IfModule>
 
+# Скрыть служебные и резервные файлы (не трогая .well-known для автопродления SSL)
+<FilesMatch "(^\.(ht|git|env)|\.(bak|log|sql|env))$">
+  Require all denied
+</FilesMatch>
+
 Options -Indexes
+DirectoryIndex index.html

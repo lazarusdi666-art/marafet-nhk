@@ -335,7 +335,7 @@ button { font-family: inherit; cursor: pointer; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 72% center;
+  object-position: right center;
   transform: scale(1.02);
   animation: slowDrift 22s ease-in-out infinite alternate;
 }
@@ -1287,7 +1287,7 @@ button { font-family: inherit; cursor: pointer; }
     align-items: flex-end;
   }
   .hero-bg-img {
-    object-position: 78% 18%;
+    object-position: 86% 24%;
     transform: none;
     animation: none;
   }
